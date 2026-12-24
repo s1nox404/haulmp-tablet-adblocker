@@ -24,6 +24,9 @@ The screenshot shows a 62% score on a general ad-block test in the HaulMP tablet
 
 Setup downloads the pinned Edge build of [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1223.54), verifies its SHA-256 checksum, and installs it under `%LOCALAPPDATA%\HaulMP-Tablet-uBlock`. It applies app-specific WebView2 startup arguments in your Windows registry. The HaulMP and ETS2 program files stay intact.
 
+## Tutorial
+https://youtu.be/dEFUCoAcTLw
+
 ## Usage
 
 1. Open HaulMP with your usual shortcut and select **Play ETS2**.
