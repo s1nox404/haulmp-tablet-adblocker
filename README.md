@@ -19,7 +19,7 @@ The screenshot shows a 62% score on a general ad-block test in the HaulMP tablet
 ## Installation
 
 1. Close ETS2 and the HaulMP launcher.
-2. Download the project as a ZIP and extract it. Keep the scripts together in the same folder.
+2. Download `HaulMP-Tablet-Adblocker.zip` from the [latest release](https://github.com/s1nox404/haulmp-tablet-adblocker/releases/latest) and extract it. Keep the scripts together in the same folder.
 3. Right-click `Install.cmd` and choose **Run as administrator**. Wait for the `Installed` message.
 
 Setup downloads the pinned Edge build of [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home/releases/tag/2026.1223.54), verifies its SHA-256 checksum, and installs it under `%LOCALAPPDATA%\HaulMP-Tablet-uBlock`. It applies app-specific WebView2 startup arguments in your Windows registry. The HaulMP and ETS2 program files stay intact.
