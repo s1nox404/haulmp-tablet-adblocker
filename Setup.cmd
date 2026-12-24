@@ -44,11 +44,15 @@ echo Installed. Close ETS2 and HaulMP, then use your usual HaulMP shortcut.
 exit /b 0
 
 :remove
+powershell.exe -NoProfile -Command "if (Get-Process -Name eurotrucks2,HaulMP,HaulMP.Launcher,HaulMP.Tablet,HaulMP.Accounts -ErrorAction SilentlyContinue) { Write-Host 'Close ETS2 and HaulMP before uninstalling.'; exit 1 }; exit 0"
+if errorlevel 1 exit /b 1
 call :remove_one HaulMP.Accounts.exe
 if errorlevel 1 goto registry_error
 call :remove_one HaulMP.Tablet.exe
 if errorlevel 1 goto registry_error
-echo Removed the startup options. Close ETS2 and HaulMP before restarting.
+call :remove_extension
+if errorlevel 1 exit /b 1
+echo Removed the startup options and the installed extension files.
 exit /b 0
 
 :status
@@ -82,6 +86,10 @@ exit /b %errorlevel%
 call :check %~1
 if errorlevel 1 exit /b 0
 reg delete "%UBOL_KEY%" /v "%~1" /f >nul
+exit /b %errorlevel%
+
+:remove_extension
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $parent=(Resolve-Path -LiteralPath $env:LOCALAPPDATA).ProviderPath; $expected=Join-Path $parent 'HaulMP-Tablet-uBlock'; if ([IO.Path]::GetFullPath($env:UBOL_ROOT) -ine $expected) { throw 'Unexpected extension directory.' }; if (!(Test-Path -LiteralPath $expected)) { exit 0 }; $root=(Resolve-Path -LiteralPath $expected).ProviderPath; if ($root -ine $expected) { throw 'Unexpected extension directory.' }; foreach ($pair in @(@($env:UBOL_KEY,'HKCU\','HKCU:\'),@($env:UBOL_MACHINE_KEY,'HKLM\','HKLM:\'))) { $path=$pair[0].Replace($pair[1],$pair[2]); if (!(Test-Path -LiteralPath $path)) { continue }; $key=Get-Item -LiteralPath $path; foreach ($name in $key.GetValueNames()) { if (([string]$key.GetValue($name)).IndexOf($root,[StringComparison]::OrdinalIgnoreCase) -ge 0) { throw ('Extension files are still referenced by a WebView2 setting: ' + $name) } } }; $pending=New-Object 'System.Collections.Generic.Stack[string]'; $pending.Push($root); while ($pending.Count -gt 0) { $item=Get-Item -LiteralPath ($pending.Pop()) -Force; if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw ('Unexpected link in the extension directory: ' + $item.FullName) }; if ($item.PSIsContainer) { foreach ($child in Get-ChildItem -LiteralPath $item.FullName -Force) { $pending.Push($child.FullName) } } }; Remove-Item -LiteralPath $root -Recurse -Force"
 exit /b %errorlevel%
 
 :show_status
