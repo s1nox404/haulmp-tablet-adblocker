@@ -2,6 +2,12 @@
 
 This unofficial Windows integration loads uBlock Origin Lite in HaulMP’s in-game tablet for YouTube and YouTube Music. After a one-time installation, it works with your usual HaulMP shortcut. The extension also filters other sites opened through the tablet's WebView2 hosts.
 
+## Screenshot
+
+![Ad blocker test running inside the HaulMP tablet](tablet-adblock-test.png)
+
+The screenshot shows a 62% score on a general ad-block test in the HaulMP tablet. It does not measure ad blocking during YouTube or YouTube Music playback.
+
 ## Requirements
 
 - Windows 10 or 11.
