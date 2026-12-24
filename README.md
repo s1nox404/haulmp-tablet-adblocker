@@ -36,3 +36,4 @@ Close ETS2 and the launcher, run `Uninstall.cmd` as administrator from the same 
 ## Credits
 
 The content blocker and filter lists come from [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home). This project only configures the HaulMP integration using [Microsoft WebView2 startup options](https://learn.microsoft.com/en-us/microsoft-edge/webview2/reference/win32/webview2-idl?view=webview2-1.0.4258.31). It is unaffiliated with HaulMP, uBlock Origin Lite, and Microsoft.
+Developed with assistance from [OpenAI Codex](https://openai.com/codex/).
