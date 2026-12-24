@@ -37,7 +37,7 @@ Setup downloads the pinned Edge build of [uBlock Origin Lite](https://github.com
 
 ## Uninstallation
 
-Close ETS2 and the launcher, run `Uninstall.cmd` as administrator from the same Windows account, then restart HaulMP. The script removes its startup options. The downloaded extension files remain available for reinstallation and can be removed from `%LOCALAPPDATA%\HaulMP-Tablet-uBlock` after uninstalling.
+Close ETS2 and the HaulMP launcher, then run `Uninstall.cmd` as administrator from the same Windows account. The script removes the startup options it installed and deletes the downloaded extension files from `%LOCALAPPDATA%\HaulMP-Tablet-uBlock`. HaulMP’s browser profiles and sign-in data stay in place. If you ran an older uninstaller, run this version to remove the remaining extension files.
 
 ## Credits
 
