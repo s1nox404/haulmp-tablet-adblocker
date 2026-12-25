@@ -1,6 +1,11 @@
 # uBlock Origin Lite for the HaulMP tablet
 
-This unofficial Windows integration loads uBlock Origin Lite in HaulMP’s in-game tablet for YouTube and YouTube Music. After a one-time installation, it works with your usual HaulMP shortcut. The extension also filters other sites opened through the tablet's WebView2 hosts.
+This unofficial Windows integration loads uBlock Origin Lite in HaulMP’s in-game tablet for :
+-YouTube
+-YouTube Music
+-Spotify
+-Apple Music
+After a one-time installation, it works with your usual HaulMP shortcut. The extension also filters other sites opened through the tablet's WebView2 hosts.
 
 ## Screenshot
 
